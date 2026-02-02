@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smile Time 😄</title>
+
+  <!-- MOBILE VIEWPORT (IMPORTANT) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+
+    .box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #4a6cf7;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 17px;
+      margin: 14px 0;
+      line-height: 1.5;
+      min-height: auto;
+    }
+
+    button {
+      border: none;
+      padding: 14px 26px;
+      margin-top: 18px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #4a6cf7;
+      color: white;
+      transition: transform 0.2s;
+      width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #emoji {
+      font-size: 38px;
+      margin-top: 12px;
+    }
+
+    /* EXTRA SMALL PHONES */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+
+      button {
+        font-size: 17px;
+        padding: 16px;
+      }
+
+      #emoji {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO PAGE -->
+  <div class="box" id="intro">
+    <h1>Hey Sunny the Sunflower 🌻</h1>
+    <p>ami jani tumi akhon sad.. tomake emne manay na</p>
+    <p>Crybaby Sunny k hashanor ekta britha chesta.</p>
+    <p>This little website is here to bring your smile back 😄</p>
+    <p>So, Sunny, ready to smile?</p>
+
+    <button onclick="goMain()">Yes! Let’s Go 😄</button>
+  </div>
+
+  <!-- MAIN PAGE -->
+  <div class="box" id="main" style="display:none;">
+    <h1>Smile Counter 😄</h1>
+    <p id="msg">Every click is a smile 👇</p>
+
+    <button onclick="nextSmile()">Click for a Smile</button>
+
+    <div id="emoji">😊</div>
+  </div>
+
+  <script>
+    function goMain() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    }
+
+    const smileMessages = [
+      "That was a smile 😄",
+      "Yep, that counts as another one 🙂",
+      "Still smiling? Good 😌",
+      "This button is working perfectly 😄",
+      "Crybaby dropping sadness ⬇️",
+      "You just smiled again 😁",
+      "The Return of Smile 😄",
+      "No reason. Just smile 🙂",
+      "Still here, still smiling 😁",
+      "Okay, that was a good one 😄",
+      "Mission: smile accomplished ✨"
+    ];
+
+    const emojis = ["😄","😊","😁","🤩","😜","🥳","✨","🌻"];
+    let index = 0;
+
+    function nextSmile() {
+      document.getElementById("msg").innerText =
+        smileMessages[index % smileMessages.length];
+      document.getElementById("emoji").innerText =
+        emojis[Math.floor(Math.random() * emojis.length)];
+      index++;
+    }
+  </script>
+
+</body>
+</html>
